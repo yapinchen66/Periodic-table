@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>週期表元素符號練習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9eff3; --card:#ffffff; --card2:#f4f8fa; --ink:#15262f; --muted:#5d7280;
+    --line:#d3dee5; --accent:#0c7a84; --accent-ink:#ffffff; --accent-soft:#dff2f3;
+    --amber:#e39a2d; --good:#177245; --good-bg:#e2f4e8; --bad:#b3261e; --bad-bg:#fbe7e5;
+    --hero:#102a38; --hero-ink:#eef6f8; --hero-muted:#a9c4cf;
+    --shadow:0 10px 30px rgba(16,42,56,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c151c; --card:#16232d; --card2:#1b2b37; --ink:#e9f2f6; --muted:#9db4c0;
+      --line:#2b3f4d; --accent:#2fb3be; --accent-ink:#06222a; --accent-soft:#12333c;
+      --good:#5fd598; --good-bg:#123527; --bad:#ff9d94; --bad-bg:#3d1d1a;
+      --hero:#0a1f2b; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{cursor:pointer; min-height:2.5rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 18px 56px}
+
+  /* ---------- student identity (top of page) ---------- */
+  .identity{margin-bottom:18px;padding:18px 20px}
+  .identity h2{margin:0 0 4px;font-size:1.15rem;font-weight:900}
+  .identity .id-note{color:var(--muted);font-size:.92rem;line-height:1.7;margin:0 0 14px}
+  .id-grid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:14px}
+  .id-field label{display:block;font-weight:900;font-size:.95rem;margin-bottom:7px}
+  .id-field input{
+    width:100%;border:2px solid var(--line);border-radius:12px;background:var(--card2);
+    color:var(--ink);padding:12px 14px;font-size:1.12rem;font-weight:700;min-height:3.3rem;
+  }
+  .id-field input::placeholder{color:var(--muted);font-weight:400}
+  .id-field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  @media (max-width:560px){
+    .identity{padding:16px 14px}
+    .id-grid{grid-template-columns:1fr 1fr}
+    .id-field.name{grid-column:1/-1}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--hero); color:var(--hero-ink); border-radius:22px;
+    padding:30px 32px; display:flex; gap:28px; align-items:center; justify-content:space-between;
+    box-shadow:var(--shadow); overflow:hidden; position:relative;
+  }
+  .hero h1{margin:0 0 10px;font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:900;letter-spacing:.02em;line-height:1.2}
+  .hero p{margin:0;color:var(--hero-muted);line-height:1.75;max-width:34em}
+  .hero p b{color:var(--hero-ink)}
+  .hero-tiles{display:grid;grid-template-columns:repeat(3,74px);gap:10px;flex:none}
+  .htile{border-radius:12px;padding:8px 10px 10px;color:#17303d;aspect-ratio:1;display:flex;flex-direction:column}
+  .htile .z{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;opacity:.65}
+  .htile .s{font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:700;line-height:1.15;margin-top:auto}
+  .htile .n{font-size:.8rem;font-weight:700}
+  .htile:nth-child(1){background:#ffd9a8;transform:rotate(-3deg)}
+  .htile:nth-child(2){background:#bfe6dd;transform:rotate(2deg) translateY(6px)}
+  .htile:nth-child(3){background:#c9dcf5;transform:rotate(-2deg)}
+  .htile:nth-child(4){background:#f5c6d6;transform:rotate(2deg)}
+  .htile:nth-child(5){background:#ffe9a8;transform:rotate(-2deg) translateY(6px)}
+  .htile:nth-child(6){background:#d8ecc2;transform:rotate(3deg)}
+
+  /* ---------- controls ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+  .controls{margin-top:18px;padding:18px 20px 8px}
+  .ctl-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+  .ctl-label{font-weight:900;font-size:.92rem;min-width:3.2em}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg button{
+    border:1.5px solid var(--line);background:var(--card2);color:var(--ink);
+    border-radius:999px;padding:8px 16px;font-weight:700;font-size:.95rem;min-height:2.6rem;
+  }
+  .seg button:hover{border-color:var(--accent)}
+  .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .seg button .cnt{font-family:"IBM Plex Mono",monospace;font-size:.8em;opacity:.75;margin-left:.35em}
+  .stats{
+    display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;
+    border-top:1px dashed var(--line);padding:12px 0 14px;font-size:.95rem;color:var(--muted);
+  }
+  .stats b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:1.05rem}
+  .stats .spacer{flex:1}
+  .btn{
+    border:1.5px solid var(--line);background:var(--card2);color:var(--ink);
+    border-radius:10px;padding:8px 16px;font-weight:700;min-height:2.6rem;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .progress{height:8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin:0 0 14px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--amber));border-radius:99px;transition:width .45s ease}
+
+  /* ---------- quiz ---------- */
+  .main-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;margin-top:18px;align-items:start}
+  .quiz{padding:24px 26px 22px;min-height:420px;display:flex;flex-direction:column}
+  .review-banner{
+    display:none;background:var(--accent-soft);border:1px solid var(--accent);color:var(--ink);
+    border-radius:12px;padding:10px 14px;margin-bottom:16px;font-weight:700;
+    align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .review-banner.on{display:flex}
+  .q-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .q-kind{font-weight:900;color:var(--accent);font-size:1rem}
+  .hint-btn{border:none;background:none;color:var(--muted);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;min-height:2.4rem}
+  .hint-text{color:var(--muted);font-size:.92rem;margin-top:2px;min-height:1.4em}
+  .prompt{
+    text-align:center;padding:26px 10px 8px;font-weight:900;line-height:1.15;
+    font-size:clamp(3rem,10vw,4.6rem);
+  }
+  .prompt.mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.01em}
+  .prompt-sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:1rem}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{
+    border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:14px;
+    padding:16px 14px;font-size:1.12rem;font-weight:700;min-height:3.6rem;text-align:center;
+    display:flex;align-items:center;justify-content:center;gap:.5em;flex-wrap:wrap;
+  }
+  .opt .key{
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700;color:var(--muted);
+    border:1.5px solid var(--line);border-radius:6px;padding:1px 7px;
+  }
+  .opt .sym{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.4rem}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--ink);opacity:1}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--ink);opacity:1}
+  .type-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .type-row input{
+    flex:1 1 240px;max-width:380px;border:2px solid var(--line);border-radius:12px;
+    background:var(--card2);color:var(--ink);padding:12px 16px;font-size:1.25rem;text-align:center;min-height:3.4rem;
+  }
+  .type-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .type-row input.mono{font-family:"IBM Plex Mono",monospace}
+  .flash{
+    border:2px dashed var(--line);background:var(--card2);border-radius:16px;color:var(--ink);
+    width:100%;padding:30px 16px;text-align:center;min-height:190px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  }
+  .flash .big{font-size:clamp(2.6rem,9vw,4rem);font-weight:900;line-height:1.15}
+  .flash .big.mono{font-family:"IBM Plex Mono",monospace}
+  .flash .rest{font-size:1.35rem;font-weight:700}
+  .flash .rest .sym{font-family:"IBM Plex Mono",monospace}
+  .flash .tap{color:var(--muted);font-size:.92rem}
+  .flash-btns{display:none;gap:12px;margin-top:14px}
+  .flash-btns.on{display:grid;grid-template-columns:1fr 1fr}
+  .flash-btns button{border-radius:12px;padding:14px;font-weight:900;font-size:1.05rem;border:2px solid var(--line);background:var(--card2);color:var(--ink);min-height:3.4rem}
+  .flash-btns .know{border-color:var(--good);background:var(--good-bg)}
+  .flash-btns .dunno{border-color:var(--bad);background:var(--bad-bg)}
+  .feedback{display:none;border-radius:14px;padding:16px 18px;margin-top:18px;line-height:1.7}
+  .feedback.on{display:block}
+  .feedback.good{background:var(--good-bg)}
+  .feedback.bad{background:var(--bad-bg)}
+  .feedback .verdict{font-weight:900;font-size:1.15rem}
+  .feedback .full{font-size:1.08rem}
+  .feedback .full .sym{font-family:"IBM Plex Mono",monospace;font-weight:700}
+  .feedback .note{color:var(--muted);font-size:.92rem}
+  .quiz-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:20px;flex-wrap:wrap}
+  .kbd-hint{color:var(--muted);font-size:.86rem}
+  .next-btn{font-size:1.05rem;padding:12px 30px;border-radius:12px}
+
+  /* ---------- aside ---------- */
+  .aside{display:grid;gap:18px}
+  .aside .panel{padding:18px 20px}
+  .aside h2{margin:0 0 12px;font-size:1.05rem;font-weight:900}
+  .tricky{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.96rem;line-height:1.5}
+  .tricky .sym{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--accent)}
+  .wrong-list{display:flex;flex-wrap:wrap;gap:8px}
+  .wrong-chip{
+    border:1.5px solid var(--bad);background:var(--bad-bg);color:var(--ink);border-radius:10px;
+    padding:7px 12px;font-weight:700;min-height:2.5rem;
+  }
+  .wrong-chip .sym{font-family:"IBM Plex Mono",monospace}
+  .empty-note{color:var(--muted);font-size:.94rem;line-height:1.7;margin:0}
+
+  .hidden{display:none!important}
+
+  /* ---------- start gate ---------- */
+  .start-gate{text-align:center;padding:34px 16px 30px}
+  .start-gate h2{margin:0 0 12px;font-size:1.55rem;font-weight:900}
+  .start-gate p{color:var(--muted);line-height:1.85;margin:0 auto 22px;max-width:30em}
+  .start-btn{font-size:1.15rem;padding:15px 44px;border-radius:14px}
+
+  /* ---------- round result / submit score ---------- */
+  .result{text-align:center;padding:30px 16px 26px}
+  .result h2{margin:0 0 6px;font-size:1.55rem;font-weight:900}
+  .result .score{font-family:"IBM Plex Mono",monospace;font-size:clamp(3.2rem,11vw,4.8rem);font-weight:700;line-height:1.1;color:var(--accent)}
+  .result .score small{font-size:.32em;color:var(--muted);font-weight:700}
+  .result dl{
+    margin:20px auto 6px;max-width:30em;text-align:left;display:grid;gap:10px;line-height:1.7;
+  }
+  .result dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px}
+  .result dt{font-weight:900;color:var(--accent)}
+  .result dd{margin:0;overflow-wrap:anywhere}
+  .result .submit-btn{
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    font-size:1.2rem;font-weight:900;padding:16px 46px;border-radius:14px;margin-top:20px;min-height:3.6rem;
+  }
+  .result .submit-note{color:var(--muted);font-size:.94rem;line-height:1.8;margin:12px auto 0;max-width:30em}
+  .result .result-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+  .result .result-btns .btn{padding:12px 26px;font-size:1.02rem;border-radius:12px}
+
+  /* ---------- full periodic table ---------- */
+  .fulltable{margin-top:26px;padding:22px 24px 24px}
+  .ft-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between}
+  .ft-head h2{margin:0;font-size:1.35rem;font-weight:900}
+  .ft-head .sub{color:var(--muted);font-size:.94rem;margin-top:4px;line-height:1.7}
+  .pt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 10px;margin:0 -2px}
+  .pt-grid{display:grid;grid-template-columns:repeat(18,minmax(54px,1fr));gap:5px;min-width:1020px}
+  .ptile{
+    border:1px solid rgba(0,0,0,.10);border-radius:9px;padding:5px 6px 6px;text-align:left;
+    color:#17303d;display:flex;flex-direction:column;min-height:66px;width:100%;
+  }
+  .ptile .z{font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:700;opacity:.65;line-height:1.2}
+  .ptile .sym{font-family:"IBM Plex Mono",monospace;font-size:1.08rem;font-weight:700;line-height:1.2}
+  .ptile .zh{font-weight:900;font-size:.82rem;line-height:1.25}
+  .ptile:hover{outline:2px solid var(--accent);outline-offset:1px}
+  .ptile.selected{outline:3px solid var(--accent);outline-offset:1px}
+  .ptile.placeholder{
+    background:var(--card2);color:var(--muted);border:1.5px dashed var(--line);
+    align-items:center;justify-content:center;text-align:center;font-size:.72rem;font-weight:700;line-height:1.5;cursor:default;
+  }
+  .ptile.placeholder:hover{outline:none}
+  .pt-empty{min-height:66px}
+  .pt-spacer{grid-column:1/-1;height:12px}
+  .pt-flabel{
+    display:flex;align-items:center;justify-content:center;color:var(--muted);
+    font-weight:900;font-size:.9rem;min-height:66px;
+  }
+  .cat-lanthanide{background:#f7e0b8}
+  .pt-detail{
+    margin-top:16px;border:1.5px solid var(--line);background:var(--card2);
+    border-radius:16px;padding:20px 22px;display:grid;
+    grid-template-columns:118px minmax(0,1fr);gap:22px;align-items:start;
+  }
+  .pt-detail .big-tile{
+    border:1px solid rgba(0,0,0,.10);border-radius:14px;padding:10px 13px 13px;color:#17303d;
+    display:flex;flex-direction:column;min-height:118px;
+  }
+  .pt-detail .big-tile .z{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:700;opacity:.65}
+  .pt-detail .big-tile .sym{font-family:"IBM Plex Mono",monospace;font-size:2.3rem;font-weight:700;line-height:1.2;margin-top:auto}
+  .pt-detail .big-tile .zh{font-weight:900;font-size:1.15rem}
+  .pt-detail h3{margin:0 0 4px;font-size:1.5rem;font-weight:900}
+  .pt-detail h3 .zy{color:var(--accent);font-size:1.15rem;margin-left:.4em;letter-spacing:.06em}
+  .pt-detail .meta{color:var(--muted);font-size:.95rem;margin:0 0 12px;line-height:1.7}
+  .pt-detail dl{margin:0;display:grid;gap:9px;line-height:1.75}
+  .pt-detail dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}
+  .pt-detail dt{font-weight:900;color:var(--accent)}
+  .pt-detail dd{margin:0}
+  .pt-detail .in-range{
+    display:inline-block;background:var(--accent-soft);border:1px solid var(--accent);
+    border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;margin-left:.6em;vertical-align:middle;
+  }
+  .ft-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:18px}
+  .ft-foot p{color:var(--muted);font-size:.92rem;line-height:1.75;margin:0;max-width:36em}
+  @media (max-width:560px){
+    .fulltable{padding:18px 14px 20px}
+    .pt-detail{grid-template-columns:1fr;gap:16px;padding:18px 16px}
+    .pt-detail .big-tile{max-width:150px}
+    .pt-detail dl div{grid-template-columns:1fr;gap:2px}
+  }
+
+  /* ---------- overview ---------- */
+  .overview{margin-top:26px;padding:22px 24px 24px}
+  .ov-head{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+  .ov-head h2{margin:0;font-size:1.35rem;font-weight:900}
+  .ov-head .sub{color:var(--muted);font-size:.94rem;margin-top:4px}
+  .ov-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
+  .search{
+    flex:1 1 200px;max-width:320px;border:1.5px solid var(--line);border-radius:10px;
+    background:var(--card2);color:var(--ink);padding:10px 14px;min-height:2.7rem;font-size:1rem;
+  }
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.86rem;margin:10px 0 16px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
+  .tile{
+    border:1px solid rgba(0,0,0,.10);border-radius:13px;padding:9px 11px 11px;text-align:left;
+    color:#17303d;display:flex;flex-direction:column;min-height:108px;width:100%;
+  }
+  .tile .top{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:700;opacity:.65}
+  .tile .sym{font-family:"IBM Plex Mono",monospace;font-size:1.7rem;font-weight:700;line-height:1.2;margin-top:2px}
+  .tile .zh{font-weight:900;font-size:1.02rem}
+  .tile .masked{letter-spacing:.18em;opacity:.45}
+  .tile:hover{outline:2px solid var(--accent);outline-offset:1px}
+  .cat-alkali{background:#ffd9a8}.cat-alkaline{background:#ffe9a8}.cat-transition{background:#f5c6d6}
+  .cat-post{background:#c9dcf5}.cat-metalloid{background:#bfe6dd}.cat-nonmetal{background:#d8ecc2}
+  .cat-halogen{background:#a8e0d8}.cat-noble{background:#ddd3f2}.cat-actinide{background:#f2c9b8}
+  .ov-note{color:var(--muted);font-size:.9rem;line-height:1.75;margin:18px 0 0}
+  footer{color:var(--muted);font-size:.88rem;text-align:center;margin-top:26px;line-height:1.8}
+
+  @media (max-width:900px){
+    .main-grid{grid-template-columns:1fr}
+    .hero{flex-direction:column;align-items:flex-start;padding:26px 22px}
+    .hero-tiles{grid-template-columns:repeat(6,64px)}
+  }
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 48px}
+    .hero-tiles{grid-template-columns:repeat(3,70px)}
+    .quiz{padding:20px 16px 18px;min-height:0}
+    .options{grid-template-columns:1fr 1fr;gap:10px}
+    .opt{font-size:1rem;padding:14px 8px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+    .overview{padding:18px 14px 20px}
+    .controls{padding:16px 14px 6px}
+    .kbd-hint{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="panel identity" aria-label="學生資料">
+    <h2>先填你的資料</h2>
+    <p class="id-note">作答過程中會保留；送出成績時，班級、座號、姓名會和分數、錯題、用時一起傳給老師。</p>
+    <div class="id-grid">
+      <div class="id-field">
+        <label for="studentClass">班級</label>
+        <input id="studentClass" type="text" maxlength="20" autocomplete="off" placeholder="例：801">
+      </div>
+      <div class="id-field">
+        <label for="studentSeat">座號</label>
+        <input id="studentSeat" type="text" maxlength="10" inputmode="numeric" autocomplete="off" placeholder="例：12">
+      </div>
+      <div class="id-field name">
+        <label for="studentName">姓名</label>
+        <input id="studentName" type="text" maxlength="30" autocomplete="off" placeholder="例：王小明">
+      </div>
+    </div>
+  </section>
+
+  <header class="hero">
+    <div>
+      <h1>週期表元素符號練習</h1>
+      <p>練習範圍：<b>1A–8A 主族元素</b>、<b>原子序 1–30</b>，再加上<b>金、銀、鎘、汞、鉑、鎢、鈾</b>。中文名和元素符號互相考，答錯的會進錯題本，可以再複習一次。測驗開始前，先看下方完整的 <b>118 個元素週期表</b>，點任一元素可以看中文注音和重要性質；按下開始測驗後，週期表就會隱藏。</p>
+    </div>
+    <div class="hero-tiles" aria-hidden="true">
+      <div class="htile"><span class="z">1</span><span class="s">H</span><span class="n">氫</span></div>
+      <div class="htile"><span class="z">8</span><span class="s">O</span><span class="n">氧</span></div>
+      <div class="htile"><span class="z">26</span><span class="s">Fe</span><span class="n">鐵</span></div>
+      <div class="htile"><span class="z">29</span><span class="s">Cu</span><span class="n">銅</span></div>
+      <div class="htile"><span class="z">47</span><span class="s">Ag</span><span class="n">銀</span></div>
+      <div class="htile"><span class="z">79</span><span class="s">Au</span><span class="n">金</span></div>
+    </div>
+  </header>
+
+  <section class="panel controls" aria-label="練習設定">
+    <div class="ctl-row">
+      <span class="ctl-label">範圍</span>
+      <div class="seg" id="rangeSeg" role="group" aria-label="練習範圍"></div>
+    </div>
+    <div class="ctl-row">
+      <span class="ctl-label">模式</span>
+      <div class="seg" id="modeSeg" role="group" aria-label="練習模式">
+        <button type="button" data-mode="choice" aria-pressed="true">四選一</button>
+        <button type="button" data-mode="type" aria-pressed="false">輸入作答</button>
+        <button type="button" data-mode="flash" aria-pressed="false">閃卡複習</button>
+      </div>
+    </div>
+    <div class="ctl-row">
+      <span class="ctl-label">題型</span>
+      <div class="seg" id="dirSeg" role="group" aria-label="題型方向">
+        <button type="button" data-dir="mix" aria-pressed="true">混合出題</button>
+        <button type="button" data-dir="zh" aria-pressed="false">看中文</button>
+        <button type="button" data-dir="sym" aria-pressed="false">看符號</button>
+      </div>
+    </div>
+    <div class="stats">
+      <span>已答 <b id="stTotal">0</b> 題</span>
+      <span>答對 <b id="stCorrect">0</b></span>
+      <span>正確率 <b id="stRate">—</b></span>
+      <span>連對 <b id="stStreak">0</b></span>
+      <span>已掌握 <b id="stMastered">0</b></span>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="reviewBtn" disabled>複習錯題（0）</button>
+      <button type="button" class="btn" id="resetBtn">重新開始</button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  </section>
+
+  <div class="main-grid">
+    <section class="panel quiz" aria-label="練習題目">
+      <div class="review-banner" id="reviewBanner">
+        <span>正在複習錯題，答對就會從錯題本移除。</span>
+        <button type="button" class="btn" id="exitReviewBtn">回到一般練習</button>
+      </div>
+      <div class="start-gate" id="startGate">
+        <h2>先看週期表，再開始測驗</h2>
+        <p>先在最上方填好班級、座號和姓名。下方有完整的 118 個元素週期表，點任一元素就能看它的中文注音、顏色和重要性質。選好上面的範圍、模式和題型，準備好就按開始——測驗一開始，週期表會隱藏起來。練完按「結束測驗，看結果」，就會顯示你的成績，也能把成績送出給老師。</p>
+        <button type="button" class="btn primary start-btn" data-start>開始測驗 →</button>
+      </div>
+      <div id="quizInner" class="hidden">
+        <div class="q-meta">
+          <span class="q-kind" id="qKind"></span>
+          <button type="button" class="hint-btn" id="hintBtn">提示</button>
+        </div>
+        <div class="hint-text" id="hintText" aria-live="polite"></div>
+        <div id="qBody"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="quiz-foot">
+          <span class="kbd-hint" id="kbdHint">鍵盤：按 1–4 選答案，Enter 下一題</span>
+          <button type="button" class="btn" id="endBtn">結束測驗，看結果</button>
+          <button type="button" class="btn primary next-btn" id="nextBtn" disabled>下一題 →</button>
+        </div>
+      </div>
+      <div class="result hidden" id="resultPanel" aria-label="本輪測驗結果">
+        <h2>本輪測驗結果</h2>
+        <div class="score"><span id="resScore">0</span><small> 分</small></div>
+        <dl>
+          <div><dt>班級</dt><dd id="resClass"></dd></div>
+          <div><dt>座號</dt><dd id="resSeat"></dd></div>
+          <div><dt>姓名</dt><dd id="resName"></dd></div>
+          <div><dt>答對題數</dt><dd id="resCorrect"></dd></div>
+          <div><dt>錯題元素</dt><dd id="resWrong"></dd></div>
+          <div><dt>用時</dt><dd id="resTime"></dd></div>
+          <div><dt>練習模式</dt><dd id="resMode"></dd></div>
+        </dl>
+        <button type="button" class="btn primary submit-btn" id="submitScoreBtn">送出成績給老師</button>
+        <p class="submit-note" id="submitNote" aria-live="polite">確認班級、座號、姓名和成績都正確後，按「送出成績給老師」就會直接傳到老師後台。</p>
+        <div class="result-btns">
+          <button type="button" class="btn" id="againBtn">再練一輪</button>
+          <button type="button" class="btn" id="backTableBtn">看週期表</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="aside">
+      <section class="panel">
+        <h2>容易搞混的元素符號</h2>
+        <ul class="tricky">
+          <li><span class="sym">C</span> 碳 · <span class="sym">Ca</span> 鈣 · <span class="sym">Cd</span> 鎘 · <span class="sym">Cs</span> 銫</li>
+          <li><span class="sym">S</span> 硫 · <span class="sym">Si</span> 矽 · <span class="sym">Sn</span> 錫 · <span class="sym">Sb</span> 銻 · <span class="sym">Sr</span> 鍶</li>
+          <li><span class="sym">P</span> 磷 · <span class="sym">Pb</span> 鉛 · <span class="sym">Pt</span> 鉑 · <span class="sym">Po</span> 釙</li>
+          <li><span class="sym">B</span> 硼 · <span class="sym">Ba</span> 鋇 · <span class="sym">Be</span> 鈹 · <span class="sym">Bi</span> 鉍 · <span class="sym">Br</span> 溴</li>
+          <li><span class="sym">Na</span> 鈉 · <span class="sym">Ne</span> 氖 · <span class="sym">Ni</span> 鎳</li>
+          <li><span class="sym">K</span> 鉀 · <span class="sym">Kr</span> 氪</li>
+          <li><span class="sym">Fe</span> 鐵 · <span class="sym">F</span> 氟 · <span class="sym">Fr</span> 鍅</li>
+          <li>符號第一個字母大寫、第二個小寫：<span class="sym">Co</span> 是鈷，CO 則是一氧化碳。</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>錯題本</h2>
+        <div class="wrong-list" id="wrongList"></div>
+        <p class="empty-note" id="wrongEmpty">目前沒有錯題。答錯的元素會出現在這裡，點一下可以單獨再練那一個。</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="panel fulltable" id="fullTableSection" aria-label="完整元素週期表">
+    <div class="ft-head">
+      <div>
+        <h2>完整元素週期表（118 個元素）</h2>
+        <div class="sub">照標準位置排列：橫列是週期，直行是族，鑭系和錒系放在下方。點任一元素，下方會顯示它的中文注音、常溫狀態與顏色、重要性質和特色。</div>
+      </div>
+    </div>
+    <div class="legend" aria-label="顏色分類">
+      <span><i class="cat-alkali"></i>鹼金屬</span>
+      <span><i class="cat-alkaline"></i>鹼土金屬</span>
+      <span><i class="cat-transition"></i>過渡金屬</span>
+      <span><i class="cat-post"></i>其他金屬</span>
+      <span><i class="cat-metalloid"></i>類金屬</span>
+      <span><i class="cat-nonmetal"></i>非金屬</span>
+      <span><i class="cat-halogen"></i>鹵素</span>
+      <span><i class="cat-noble"></i>鈍氣</span>
+      <span><i class="cat-lanthanide"></i>鑭系</span>
+      <span><i class="cat-actinide"></i>錒系</span>
+    </div>
+    <div class="pt-scroll" id="ptScroll">
+      <div class="pt-grid" id="ptGrid" role="group" aria-label="118 個元素，點選查看詳情"></div>
+    </div>
+    <div class="pt-detail" id="ptDetail" aria-live="polite"></div>
+    <div class="ft-foot">
+      <p>手機上可以左右滑動週期表看完整的 18 族。看完之後按開始測驗，週期表和下方元素總覽都會隱藏，測驗中看不到答案。</p>
+      <button type="button" class="btn primary start-btn" data-start>開始測驗 →</button>
+    </div>
+  </section>
+
+  <section class="panel overview" id="overviewSection" aria-label="元素總覽">
+    <div class="ov-head">
+      <div>
+        <h2>元素總覽</h2>
+        <div class="sub" id="ovSub"></div>
+      </div>
+    </div>
+    <div class="ov-tools">
+      <input class="search" id="searchInput" type="search" placeholder="搜尋：鐵 / Fe / 26" aria-label="搜尋元素">
+      <div class="seg" id="maskSeg" role="group" aria-label="遮字自測">
+        <button type="button" data-mask="none" aria-pressed="true">全部顯示</button>
+        <button type="button" data-mask="zh" aria-pressed="false">遮中文</button>
+        <button type="button" data-mask="sym" aria-pressed="false">遮符號</button>
+      </div>
+    </div>
+    <div class="legend" aria-label="顏色分類">
+      <span><i class="cat-alkali"></i>鹼金屬</span>
+      <span><i class="cat-alkaline"></i>鹼土金屬</span>
+      <span><i class="cat-transition"></i>過渡金屬</span>
+      <span><i class="cat-post"></i>其他金屬</span>
+      <span><i class="cat-metalloid"></i>類金屬</span>
+      <span><i class="cat-nonmetal"></i>非金屬</span>
+      <span><i class="cat-halogen"></i>鹵素</span>
+      <span><i class="cat-noble"></i>鈍氣</span>
+      <span><i class="cat-actinide"></i>錒系</span>
+    </div>
+    <div class="grid" id="tileGrid"></div>
+    <p class="ov-note">遮字模式下，點任一張卡片就能揭曉答案，適合自己默背檢查。</p>
+  </section>
+
+  <footer>測驗範圍：1A–8A 主族（44 個）＋原子序 1–30 ＋金、銀、鎘、汞、鉑、鎢、鈾，去重後共 61 個元素；參考週期表為完整 118 個元素，測驗開始後隱藏。</footer>
+</div>
+
+<script>
+"use strict";
+/* [原子序, 符號, 中文, 族, 分類] */
+var ELEMENTS = [
+  [1,"H","氫","1A","nonmetal"],[2,"He","氦","8A","noble"],
+  [3,"Li","鋰","1A","alkali"],[4,"Be","鈹","2A","alkaline"],
+  [5,"B","硼","3A","metalloid"],[6,"C","碳","4A","nonmetal"],
+  [7,"N","氮","5A","nonmetal"],[8,"O","氧","6A","nonmetal"],
+  [9,"F","氟","7A","halogen"],[10,"Ne","氖","8A","noble"],
+  [11,"Na","鈉","1A","alkali"],[12,"Mg","鎂","2A","alkaline"],
+  [13,"Al","鋁","3A","post"],[14,"Si","矽","4A","metalloid"],
+  [15,"P","磷","5A","nonmetal"],[16,"S","硫","6A","nonmetal"],
+  [17,"Cl","氯","7A","halogen"],[18,"Ar","氬","8A","noble"],
+  [19,"K","鉀","1A","alkali"],[20,"Ca","鈣","2A","alkaline"],
+  [21,"Sc","鈧","3B","transition"],[22,"Ti","鈦","4B","transition"],
+  [23,"V","釩","5B","transition"],[24,"Cr","鉻","6B","transition"],
+  [25,"Mn","錳","7B","transition"],[26,"Fe","鐵","8B","transition"],
+  [27,"Co","鈷","8B","transition"],[28,"Ni","鎳","8B","transition"],
+  [29,"Cu","銅","1B","transition"],[30,"Zn","鋅","2B","transition"],
+  [31,"Ga","鎵","3A","post"],[32,"Ge","鍺","4A","metalloid"],
+  [33,"As","砷","5A","metalloid"],[34,"Se","硒","6A","nonmetal"],
+  [35,"Br","溴","7A","halogen"],[36,"Kr","氪","8A","noble"],
+  [37,"Rb","銣","1A","alkali"],[38,"Sr","鍶","2A","alkaline"],
+  [47,"Ag","銀","1B","transition"],[48,"Cd","鎘","2B","transition"],
+  [49,"In","銦","3A","post"],[50,"Sn","錫","4A","post"],
+  [51,"Sb","銻","5A","metalloid"],[52,"Te","碲","6A","metalloid"],
+  [53,"I","碘","7A","halogen"],[54,"Xe","氙","8A","noble"],
+  [55,"Cs","銫","1A","alkali"],[56,"Ba","鋇","2A","alkaline"],
+  [74,"W","鎢","6B","transition"],[78,"Pt","鉑","8B","transition"],
+  [79,"Au","金","1B","transition"],[80,"Hg","汞","2B","transition"],
+  [81,"Tl","鉈","3A","post"],[82,"Pb","鉛","4A","post"],
+  [83,"Bi","鉍","5A","post"],[84,"Po","釙","6A","post"],
+  [85,"At","砈","7A","halogen"],[86,"Rn","氡","8A","noble"],
+  [87,"Fr","鍅","1A","alkali"],[88,"Ra","鐳","2A","alkaline"],
+  [92,"U","鈾","錒系","actinide"]
+].map(function(r){return {z:r[0],sym:r[1],zh:r[2],group:r[3],cat:r[4]};});
+
+var SPECIAL = [47,48,74,78,79,80,92];
+
+var RANGES = [
+  {id:"all",     label:"全部範圍",     test:function(e){return true;}},
+  {id:"core30",  label:"原子序 1–30",  test:function(e){return e.z<=30;}},
+  {id:"main",    label:"1A–8A 主族",   test:function(e){return /A$/.test(e.group);}},
+  {id:"special", label:"指定 7 元素",  test:function(e){return SPECIAL.indexOf(e.z)>=0;}}
+];
+
+/* 完整 118 元素：[原子序, 符號, 中文, 注音, 族(1–18，鑭系/錒系為0), 分類, 常溫狀態與顏色, 重要性質／特色] */
+var FULL = [
+[1,"H","氫","ㄑㄧㄥ",1,"nonmetal","氣體，無色","最輕的元素；與氧燃燒生成水。氫氣可燃，可作燃料，也是重要的還原劑。"],
+[2,"He","氦","ㄏㄞˋ",18,"noble","氣體，無色","鈍氣，幾乎不與其他物質反應；比空氣輕，用於氣球、飛船和低溫冷卻。"],
+[3,"Li","鋰","ㄌㄧˇ",1,"alkali","固體，銀白色，質軟","最輕的金屬，鹼金屬，遇水會反應；鋰電池和鋰離子電池的主要材料。"],
+[4,"Be","鈹","ㄆㄧˊ",2,"alkaline","固體，灰白色","輕而硬，用於航太合金；粉塵有毒，加工時要特別小心。"],
+[5,"B","硼","ㄆㄥˊ",13,"metalloid","固體，黑褐色","類金屬；用於耐熱硼矽玻璃、硼砂清潔劑，也是半導體摻雜材料。"],
+[6,"C","碳","ㄊㄢˋ",14,"nonmetal","固體，黑色（石墨）／透明（鑽石）","所有有機物的骨架；石墨可導電、作潤滑劑，鑽石是天然最硬的物質。"],
+[7,"N","氮","ㄉㄢˋ",15,"nonmetal","氣體，無色","占空氣約 78%；是蛋白質和肥料的重要成分，液態氮常用來冷卻。"],
+[8,"O","氧","ㄧㄤˇ",16,"nonmetal","氣體，無色","助燃，生物呼吸需要它；是地殼中含量最多的元素，參與各種氧化反應。"],
+[9,"F","氟","ㄈㄨˊ",17,"halogen","氣體，淡黃色","最活潑的非金屬，氧化力極強；氟化物可預防蛀牙，氟氣本身有毒且腐蝕性強。"],
+[10,"Ne","氖","ㄋㄞˇ",18,"noble","氣體，無色","鈍氣，性質安定；通電發出橙紅色光，用於霓虹燈。"],
+[11,"Na","鈉","ㄋㄚˋ",1,"alkali","固體，銀白色，質軟","鹼金屬，遇水劇烈反應產生氫氣和熱；食鹽的主要成分，鈉燈發出黃光。"],
+[12,"Mg","鎂","ㄇㄟˇ",2,"alkaline","固體，銀白色","輕金屬，用於合金；燃燒發出強烈白光；是葉綠素的中心元素。"],
+[13,"Al","鋁","ㄌㄩˇ",13,"post","固體，銀白色","地殼中含量最多的金屬；輕、導電，表面氧化膜能防鏽，用於飲料罐和飛機。"],
+[14,"Si","矽","ㄒㄧˋ",14,"metalloid","固體，灰色，有金屬光澤","類金屬，半導體材料，晶片和太陽能板的核心；砂和石英的主要成分是二氧化矽。"],
+[15,"P","磷","ㄌㄧㄣˊ",15,"nonmetal","固體，白色（白磷）／紅色（紅磷）","白磷會自燃且有毒，紅磷用於火柴；是 DNA、骨骼和肥料的重要成分。"],
+[16,"S","硫","ㄌㄧㄡˊ",16,"nonmetal","固體，黃色，質脆","製造硫酸的原料，也用於橡膠硫化；燃燒產生刺鼻的二氧化硫。"],
+[17,"Cl","氯","ㄌㄩˋ",17,"halogen","氣體，黃綠色","用於自來水消毒和漂白，是食鹽的成分；氯氣有毒，吸入會傷害呼吸道。"],
+[18,"Ar","氬","ㄧㄚˇ",18,"noble","氣體，無色","鈍氣，空氣中含量第三多；用於焊接保護氣和燈泡填充。"],
+[19,"K","鉀","ㄐㄧㄚˇ",1,"alkali","固體，銀白色，質軟","鹼金屬，遇水反應比鈉更劇烈，焰色呈紫色；是植物肥料和神經、肌肉運作必需的元素。"],
+[20,"Ca","鈣","ㄍㄞˋ",2,"alkaline","固體，銀白色","骨骼和牙齒的主要成分；用於石灰、水泥，焰色呈磚紅色。"],
+[21,"Sc","鈧","ㄎㄤˋ",3,"transition","固體，銀白色","稀少的過渡金屬；少量加入鋁合金可增強強度，用於航太和運動器材。"],
+[22,"Ti","鈦","ㄊㄞˋ",4,"transition","固體，銀灰色","輕、強又耐腐蝕，用於航太、人工關節和植牙；二氧化鈦是白色顏料。"],
+[23,"V","釩","ㄈㄢˊ",5,"transition","固體，銀灰色","加入鋼中可提高硬度和強度；化合物常用作催化劑，顏色多變。"],
+[24,"Cr","鉻","ㄍㄜˋ",6,"transition","固體，銀白色，有光澤","不鏽鋼和電鍍的重要成分，耐腐蝕；化合物顏色豐富，鉻酸鹽有毒。"],
+[25,"Mn","錳","ㄇㄥˇ",7,"transition","固體，銀灰色","鋼的合金成分；二氧化錳用於乾電池，高錳酸鉀呈紫色、是強氧化劑。"],
+[26,"Fe","鐵","ㄊㄧㄝˇ",8,"transition","固體，銀灰色","容易生鏽；鋼鐵工業的基礎，也是血紅素的成分，具有磁性。"],
+[27,"Co","鈷","ㄍㄨˇ",9,"transition","固體，銀灰色","具磁性，用於磁性合金和電池；鈷化合物是著名的藍色顏料。"],
+[28,"Ni","鎳","ㄋㄧㄝˋ",10,"transition","固體，銀白色","耐腐蝕、具磁性；用於不鏽鋼、硬幣和充電電池。"],
+[29,"Cu","銅","ㄊㄨㄥˊ",11,"transition","固體，紅棕色","導電、導熱都很好，電線的主要材料；表面氧化會形成綠色銅綠，合金有青銅和黃銅。"],
+[30,"Zn","鋅","ㄒㄧㄣ",12,"transition","固體，藍白色","鍍在鐵表面可防鏽（鍍鋅鐵）；是黃銅和電池的材料。"],
+[31,"Ga","鎵","ㄐㄧㄚ",13,"post","固體，銀白色（約 30°C 就熔化）","熔點很低，放在手心就會熔化；砷化鎵用於 LED 和半導體。"],
+[32,"Ge","鍺","ㄓㄜˇ",14,"metalloid","固體，灰白色","類金屬，早期半導體材料；現在用於光纖和紅外線光學。"],
+[33,"As","砷","ㄕㄣ",15,"metalloid","固體，灰色","類金屬；砷化合物多有劇毒，少量用於半導體摻雜。"],
+[34,"Se","硒","ㄒㄧ",16,"nonmetal","固體，灰色／紅色","照光時導電性改變，用於太陽能電池和影印機；人體需要微量，過量有毒。"],
+[35,"Br","溴","ㄒㄧㄡˋ",17,"halogen","液體，紅棕色","常溫下少數的液態非金屬，易揮發、氣味刺鼻且有毒；用於阻燃劑。"],
+[36,"Kr","氪","ㄎㄜˋ",18,"noble","氣體，無色","鈍氣，性質安定；用於燈具和雷射。"],
+[37,"Rb","銣","ㄖㄨˊ",1,"alkali","固體，銀白色，質軟","鹼金屬，極活潑，遇水會爆炸式反應；用於原子鐘。"],
+[38,"Sr","鍶","ㄙ",2,"alkaline","固體，銀白色","焰色呈鮮紅色，用於煙火；鍶-90 是放射性同位素，會累積在骨骼。"],
+[39,"Y","釔","ㄧˇ",3,"transition","固體，銀白色","用於 LED 螢光粉、超導材料和合金。"],
+[40,"Zr","鋯","ㄍㄠˋ",4,"transition","固體，銀灰色","耐腐蝕、耐高溫，用於核反應爐燃料包殼；鋯石可作寶石。"],
+[41,"Nb","鈮","ㄋㄧˊ",5,"transition","固體，灰色","用於超導合金和特殊鋼材，可提高強度。"],
+[42,"Mo","鉬","ㄇㄨˋ",6,"transition","固體，銀灰色","熔點高，加入鋼中增強強度；也是人體酵素需要的微量元素。"],
+[43,"Tc","鎝","ㄉㄜˊ",7,"transition","固體，銀灰色","第一個人造元素，沒有穩定同位素，具有放射性；鎝-99m 用於醫學造影。"],
+[44,"Ru","釕","ㄌㄧㄠˇ",8,"transition","固體，銀白色","稀有貴金屬，用於催化劑和電子接點。"],
+[45,"Rh","銠","ㄌㄠˇ",9,"transition","固體，銀白色","最稀有的貴金屬之一；汽車觸媒轉換器的重要成分。"],
+[46,"Pd","鈀","ㄅㄚˇ",10,"transition","固體，銀白色","貴金屬，能吸收大量氫氣；用於汽車排氣觸媒。"],
+[47,"Ag","銀","ㄧㄣˊ",11,"transition","固體，銀白色，有光澤","導電性最好的金屬；用於飾品、電子接點，有抗菌作用，久了會硫化變黑。"],
+[48,"Cd","鎘","ㄍㄜˊ",12,"transition","固體，銀白色帶藍","曾用於電池和顏料；有毒，會傷害腎臟和骨骼（痛痛病）。"],
+[49,"In","銦","ㄧㄣ",13,"post","固體，銀白色，質軟","氧化銦錫是透明導電膜，用於觸控螢幕和液晶顯示器。"],
+[50,"Sn","錫","ㄒㄧˊ",14,"post","固體，銀白色","熔點低，用於焊錫；鍍在鐵罐上防鏽（馬口鐵）。"],
+[51,"Sb","銻","ㄊㄧˋ",15,"metalloid","固體，銀灰色","類金屬；用於阻燃劑和合金硬化，化合物有毒。"],
+[52,"Te","碲","ㄉㄧˋ",16,"metalloid","固體，銀灰色","類金屬，很稀少；用於太陽能電池和熱電材料。"],
+[53,"I","碘","ㄉㄧㄢˇ",17,"halogen","固體，紫黑色（加熱昇華出紫色蒸氣）","甲狀腺必需的元素，碘酒可消毒；遇到澱粉會變藍黑色。"],
+[54,"Xe","氙","ㄒㄧㄢ",18,"noble","氣體，無色","鈍氣，但能形成少數化合物；用於燈具和太空船離子推進器。"],
+[55,"Cs","銫","ㄙㄜˋ",1,"alkali","固體，帶金色的銀白色，質軟","最活潑的金屬之一，遇水劇烈爆炸；銫原子鐘用來定義「秒」。"],
+[56,"Ba","鋇","ㄅㄟˋ",2,"alkaline","固體，銀白色","焰色呈黃綠色，用於煙火；硫酸鋇用於 X 光腸胃造影，可溶性鋇鹽有毒。"],
+[57,"La","鑭","ㄌㄢˊ",0,"lanthanide","固體，銀白色","鑭系元素；用於打火石混合金屬和相機鏡頭。"],
+[58,"Ce","鈰","ㄕˋ",0,"lanthanide","固體，銀白色","鑭系中含量最多；用於打火石、汽車觸媒和玻璃拋光。"],
+[59,"Pr","鐠","ㄆㄨˇ",0,"lanthanide","固體，銀白色","用於磁鐵和玻璃著色，化合物常呈黃綠色。"],
+[60,"Nd","釹","ㄋㄩˇ",0,"lanthanide","固體，銀白色","釹磁鐵是目前最強的永久磁鐵之一，也用於雷射。"],
+[61,"Pm","鉕","ㄆㄛˇ",0,"lanthanide","固體，銀白色","具有放射性，沒有穩定同位素，天然極稀有，多為人造。"],
+[62,"Sm","釤","ㄕㄢ",0,"lanthanide","固體，銀白色","釤鈷磁鐵耐高溫，用於馬達和精密儀器。"],
+[63,"Eu","銪","ㄧㄡˇ",0,"lanthanide","固體，銀白色","化合物受激發會發紅光，用於螢光粉和鈔票防偽。"],
+[64,"Gd","釓","ㄍㄚˊ",0,"lanthanide","固體，銀白色","磁性特殊；化合物用於核磁共振造影的顯影劑。"],
+[65,"Tb","鋱","ㄊㄜˋ",0,"lanthanide","固體，銀白色","化合物發綠光，用於螢光粉；也用於磁性材料。"],
+[66,"Dy","鏑","ㄉㄧ",0,"lanthanide","固體，銀白色","加入磁鐵可提高耐熱性，用於電動車馬達。"],
+[67,"Ho","鈥","ㄏㄨㄛˇ",0,"lanthanide","固體，銀白色","磁性很強，用於雷射和醫療器材。"],
+[68,"Er","鉺","ㄦˇ",0,"lanthanide","固體，銀白色","用於光纖訊號放大器；化合物可把玻璃染成粉紅色。"],
+[69,"Tm","銩","ㄉㄧㄡ",0,"lanthanide","固體，銀白色","稀有的鑭系元素，用於雷射和攜帶型 X 光源。"],
+[70,"Yb","鐿","ㄧˋ",0,"lanthanide","固體，銀白色","用於原子鐘、雷射和合金。"],
+[71,"Lu","鎦","ㄌㄧㄡˊ",0,"lanthanide","固體，銀白色","鑭系中最硬、密度最高；化合物用於正子斷層掃描偵測器。"],
+[72,"Hf","鉿","ㄏㄚ",4,"transition","固體，銀灰色","能強力吸收中子，用於核反應爐控制棒；也耐高溫。"],
+[73,"Ta","鉭","ㄉㄢˋ",5,"transition","固體，藍灰色","耐腐蝕，用於電容器和人體植入物。"],
+[74,"W","鎢","ㄨ",6,"transition","固體，銀灰色","熔點最高的金屬；用於燈泡燈絲和切削工具。"],
+[75,"Re","錸","ㄌㄞˊ",7,"transition","固體，銀白色","熔點極高，用於噴射引擎合金和催化劑，很稀少。"],
+[76,"Os","鋨","ㄜˊ",8,"transition","固體，藍白色","密度最高的天然元素，極硬；氧化物有毒。"],
+[77,"Ir","銥","ㄧ",9,"transition","固體，銀白色","耐腐蝕性極強，用於火星塞和坩堝；地層中的銥異常是隕石撞擊的證據。"],
+[78,"Pt","鉑","ㄅㄛˊ",10,"transition","固體，銀白色","貴金屬，催化能力強，用於汽車觸媒轉換器；順鉑是抗癌藥物。"],
+[79,"Au","金","ㄐㄧㄣ",11,"transition","固體，金黃色","延展性極佳，不易氧化生鏽；用於飾品、貨幣和電子接點。"],
+[80,"Hg","汞","ㄍㄨㄥˇ",12,"transition","液體，銀白色","常溫下唯一的液態金屬；曾用於溫度計，蒸氣有毒，會傷害神經。"],
+[81,"Tl","鉈","ㄊㄚ",13,"post","固體，銀白色","化合物劇毒；少量用於電子和光學材料。"],
+[82,"Pb","鉛","ㄑㄧㄢ",14,"post","固體，藍灰色，質軟、密度大","用於鉛酸電池和輻射屏蔽；有毒，會影響神經發育。"],
+[83,"Bi","鉍","ㄅㄧˋ",15,"post","固體，銀白色帶粉紅","毒性較低的重金屬；化合物用於胃藥，也用於低熔點合金。"],
+[84,"Po","釙","ㄆㄛˋ",16,"post","固體，銀白色","放射性很強，極毒；居禮夫人發現的元素。"],
+[85,"At","砈","ㄜˋ",17,"halogen","固體，顏色未確定（推測深色）","鹵素，具有放射性，天然含量極少，性質多為推測。"],
+[86,"Rn","氡","ㄉㄨㄥ",18,"noble","氣體，無色","鈍氣，具有放射性；由岩石釋出，在室內累積會增加肺癌風險。"],
+[87,"Fr","鍅","ㄈㄚˇ",1,"alkali","固體，顏色未確定（推測銀白色）","鹼金屬，放射性強、半衰期短，天然極稀有。"],
+[88,"Ra","鐳","ㄌㄟˊ",2,"alkaline","固體，銀白色","放射性元素，居禮夫人發現；曾用於夜光塗料，後來發現會致癌。"],
+[89,"Ac","錒","ㄚ",0,"actinide","固體，銀白色","錒系元素，放射性強，研究用於放射治療。"],
+[90,"Th","釷","ㄊㄨˇ",0,"actinide","固體，銀白色","具微放射性，是潛在的核燃料，也用於耐熱合金。"],
+[91,"Pa","鏷","ㄆㄨˊ",0,"actinide","固體，銀灰色","稀有的放射性元素，主要用於核科學研究。"],
+[92,"U","鈾","ㄧㄡˊ",0,"actinide","固體，銀灰色，密度大","放射性元素；鈾-235 可進行核分裂，是核電廠燃料和核武材料。"],
+[93,"Np","錼","ㄋㄞˋ",0,"actinide","固體，銀白色","第一個超鈾元素，多為人造，具有放射性。"],
+[94,"Pu","鈽","ㄅㄨˋ",0,"actinide","固體，銀灰色","放射性極毒，用於核武和核燃料，處理需非常小心。"],
+[95,"Am","鎇","ㄇㄟˊ",0,"actinide","固體，銀白色","人造放射性元素；鎇-241 用於煙霧偵測器。"],
+[96,"Cm","鋦","ㄐㄩˊ",0,"actinide","固體，銀白色","人造放射性元素，可作熱源，用於太空探測器。"],
+[97,"Bk","鉳","ㄅㄛˊ",0,"actinide","固體，銀白色","人造放射性元素，只生產研究用的少量。"],
+[98,"Cf","鉲","ㄎㄚˇ",0,"actinide","固體，銀白色","人造放射性元素，是強中子源，用於研究和啟動反應爐。"],
+[99,"Es","鑀","ㄞˋ",0,"actinide","固體，銀白色","人造放射性元素，在氫彈試爆的落塵中發現。"],
+[100,"Fm","鐨","ㄈㄟˋ",0,"actinide","狀態與顏色未知","人造放射性元素，在氫彈試爆中發現，只合成過微量。"],
+[101,"Md","鍆","ㄇㄣˊ",0,"actinide","狀態與顏色未知","人造放射性元素，只能合成少量原子研究。"],
+[102,"No","鍩","ㄋㄨㄛˋ",0,"actinide","狀態與顏色未知","人造放射性元素，只能合成少量原子研究。"],
+[103,"Lr","鐒","ㄌㄠˊ",0,"actinide","狀態與顏色未知","人造放射性元素，是錒系的最後一個。"],
+[104,"Rf","鑪","ㄌㄨˊ",4,"transition","狀態與顏色未知","人造超重元素，半衰期很短，以物理學家拉塞福命名，性質多為推測。"],
+[105,"Db","𨧀","ㄉㄨˋ",5,"transition","狀態與顏色未知","人造超重元素，半衰期很短，以俄羅斯杜布納研究所命名。"],
+[106,"Sg","𨭎","ㄒㄧˇ",6,"transition","狀態與顏色未知","人造超重元素，半衰期很短，以化學家西博格命名。"],
+[107,"Bh","𨨏","ㄅㄛ",7,"transition","狀態與顏色未知","人造超重元素，半衰期很短，以物理學家波耳命名。"],
+[108,"Hs","𨭆","ㄏㄟ",8,"transition","狀態與顏色未知","人造超重元素，半衰期很短，以德國黑森邦命名。"],
+[109,"Mt","䥑","ㄇㄞˋ",9,"transition","狀態與顏色未知","人造超重元素，半衰期很短，以物理學家邁特納命名。"],
+[110,"Ds","鐽","ㄉㄚˊ",10,"transition","狀態與顏色未知","人造超重元素，半衰期很短，以德國達姆施塔特市命名。"],
+[111,"Rg","錀","ㄌㄨㄣˊ",11,"transition","狀態與顏色未知","人造超重元素，半衰期很短，以發現 X 光的侖琴命名。"],
+[112,"Cn","鎶","ㄍㄜ",12,"transition","狀態與顏色未知","人造超重元素，半衰期很短，以天文學家哥白尼命名。"],
+[113,"Nh","鉨","ㄋㄧˇ",13,"post","狀態與顏色未知","人造超重元素，在日本合成，是第一個在亞洲發現的元素。"],
+[114,"Fl","鈇","ㄈㄨ",14,"post","狀態與顏色未知","人造超重元素，半衰期很短，以物理學家弗廖羅夫命名。"],
+[115,"Mc","鏌","ㄇㄛˋ",15,"post","狀態與顏色未知","人造超重元素，半衰期很短，以俄羅斯莫斯科州命名。"],
+[116,"Lv","鉝","ㄌㄧˋ",16,"post","狀態與顏色未知","人造超重元素，半衰期很短，以勞倫斯利物摩國家實驗室命名。"],
+[117,"Ts","鿬","ㄊㄧㄢˊ",17,"halogen","狀態與顏色未知","人造超重元素，屬於鹵素，半衰期很短，以美國田納西州命名。"],
+[118,"Og","鿫","ㄠˋ",18,"noble","狀態與顏色未知","人造超重元素，推測為鈍氣但可能較活潑；目前原子序最大的元素，以物理學家奧加涅相命名。"]
+].map(function(r){return {z:r[0],sym:r[1],zh:r[2],zy:r[3],g:r[4],cat:r[5],look:r[6],note:r[7]};});
+
+var CAT_LABEL = {
+  alkali:"鹼金屬", alkaline:"鹼土金屬", transition:"過渡金屬", post:"其他金屬",
+  metalloid:"類金屬", nonmetal:"非金屬", halogen:"鹵素", noble:"鈍氣",
+  lanthanide:"鑭系元素", actinide:"錒系元素"
+};
+function periodOf(z){
+  if(z<=2) return 1; if(z<=10) return 2; if(z<=18) return 3;
+  if(z<=36) return 4; if(z<=54) return 5; if(z<=86) return 6; return 7;
+}
+function groupLabel(e){
+  if(e.cat==="lanthanide") return "鑭系";
+  if(e.cat==="actinide") return "錒系";
+  if(e.g===1) return "1A 族"; if(e.g===2) return "2A 族";
+  if(e.g>=13) return (e.g-10)+"A 族";
+  if(e.g<=7) return e.g+"B 族";
+  if(e.g<=10) return "8B 族";
+  return (e.g-10)+"B 族";
+}
+
+var state = {
+  range:"all", mode:"choice", dir:"mix", mask:"none", started:false,
+  review:false, current:null, curDir:"zh", target:null,
+  answered:false, flipped:false,
+  total:0, correct:0, streak:0,
+  mastered:{}, wrong:{}, missed:{}, lastZ:null,
+  elapsedBase:0, segmentStart:null, resultData:null
+};
+
+function $(id){return document.getElementById(id);}
+function pool(){
+  if(state.review){
+    var w = Object.keys(state.wrong).map(function(z){return state.wrong[z];});
+    if(w.length) return w;
+  }
+  var r = RANGES.filter(function(x){return x.id===state.range;})[0];
+  return ELEMENTS.filter(r.test);
+}
+function shuffle(a){
+  a=a.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fullLine(e){
+  return "原子序 "+e.z+" · <span class=\"sym\">"+e.sym+"</span> · "+e.zh+"（"+e.group+(e.group==="錒系"?"":"族")+"）";
+}
+
+/* ---------- controls ---------- */
+function renderRangeSeg(){
+  $("rangeSeg").innerHTML = RANGES.map(function(r){
+    var n = ELEMENTS.filter(r.test).length;
+    return '<button type="button" data-range="'+r.id+'" aria-pressed="'+(state.range===r.id)+'">'
+      + r.label + '<span class="cnt">'+n+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("rangeSeg").children,function(btn){
+    btn.addEventListener("click",function(){
+      state.range = btn.getAttribute("data-range");
+      state.review = false; state.mastered = {}; state.lastZ = null;
+      renderRangeSeg(); renderOverview();
+      if(state.started) newQuestion();
+      updateStats();
+    });
+  });
+}
+function wireSeg(id, attr, fn){
+  Array.prototype.forEach.call($(id).children,function(btn){
+    btn.addEventListener("click",function(){
+      Array.prototype.forEach.call($(id).children,function(b){b.setAttribute("aria-pressed","false");});
+      btn.setAttribute("aria-pressed","true");
+      fn(btn.getAttribute(attr));
+    });
+  });
+}
+wireSeg("modeSeg","data-mode",function(v){ state.mode=v; if(state.started) newQuestion(); });
+wireSeg("dirSeg","data-dir",function(v){ state.dir=v; if(state.started) newQuestion(); });
+wireSeg("maskSeg","data-mask",function(v){ state.mask=v; renderOverview(); });
+
+$("resetBtn").addEventListener("click",function(){
+  state.total=0; state.correct=0; state.streak=0;
+  state.mastered={}; state.wrong={}; state.missed={}; state.review=false; state.lastZ=null;
+  state.elapsedBase=0; state.segmentStart=state.started?Date.now():null;
+  renderWrong(); renderOverview();
+  if(state.started) newQuestion();
+  updateStats();
+});
+$("reviewBtn").addEventListener("click",function(){
+  if(!Object.keys(state.wrong).length) return;
+  state.review=true; state.lastZ=null;
+  if(state.started) newQuestion(); else setStarted(true);
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-start]"),function(btn){
+  btn.addEventListener("click",function(){ setStarted(true); });
+});
+$("endBtn").addEventListener("click",function(){
+  if(state.total>0) showResult(); else setStarted(false);
+});
+$("againBtn").addEventListener("click",function(){
+  state.total=0; state.correct=0; state.streak=0;
+  state.mastered={}; state.missed={}; state.review=false; state.lastZ=null;
+  state.elapsedBase=0; state.segmentStart=Date.now();
+  renderOverview(); newQuestion(); updateStats();
+});
+$("backTableBtn").addEventListener("click",function(){ setStarted(false); });
+$("exitReviewBtn").addEventListener("click",function(){
+  state.review=false; state.lastZ=null; newQuestion();
+});
+$("nextBtn").addEventListener("click",function(){ if(state.answered) newQuestion(); });
+$("hintBtn").addEventListener("click",function(){
+  var e=state.current; if(!e) return;
+  $("hintText").textContent = "提示：原子序 "+e.z+"，"+(e.group==="錒系"?"錒系元素":e.group+" 族")+"。";
+});
+$("searchInput").addEventListener("input",renderOverview);
+
+/* ---------- question ---------- */
+var DIR_LABEL = {
+  zh:"看中文，選出元素符號",
+  sym:"看符號，選出中文名稱"
+};
+function promptHTML(e,dir){
+  if(dir==="zh") return '<div class="prompt">'+e.zh+'</div>';
+  return '<div class="prompt mono">'+e.sym+'</div>';
+}
+function optionHTML(e,dir){
+  if(dir==="zh") return '<span class="sym">'+e.sym+'</span>';
+  return '<span>'+e.zh+'</span>';
+}
+
+function newQuestion(forced){
+  $("resultPanel").classList.add("hidden");
+  if(state.started){
+    $("quizInner").classList.remove("hidden");
+    if(!state.segmentStart) state.segmentStart=Date.now();
+  }
+  var p = pool();
+  if(state.review && !Object.keys(state.wrong).length){
+    state.review=false; p=pool();
+  }
+  var e = forced || pick(p);
+  if(!forced && p.length>1){
+    var guard=0;
+    while(e.z===state.lastZ && guard++<20) e=pick(p);
+  }
+  state.current=e; state.lastZ=e.z;
+  state.curDir = state.dir==="mix" ? pick(["zh","sym"]) : state.dir;
+  state.answered=false; state.flipped=false;
+  $("reviewBanner").className = "review-banner"+(state.review?" on":"");
+  $("hintText").textContent="";
+  var fb=$("feedback"); fb.className="feedback"; fb.innerHTML="";
+  $("nextBtn").disabled=true;
+  $("nextBtn").textContent = state.mode==="flash" ? "下一張 →" : "下一題 →";
+
+  var body=$("qBody"), dir=state.curDir;
+
+  if(state.mode==="choice"){
+    $("qKind").textContent = DIR_LABEL[dir];
+    $("kbdHint").textContent = "鍵盤：按 1–4 選答案，Enter 下一題";
+    var distractors = shuffle(ELEMENTS.filter(function(x){return x.z!==e.z;})).slice(0,3);
+    var opts = shuffle([e].concat(distractors));
+    body.innerHTML = promptHTML(e,dir)
+      + '<p class="prompt-sub">這個元素是……</p>'
+      + '<div class="options">' + opts.map(function(o,i){
+          return '<button type="button" class="opt" data-z="'+o.z+'"><span class="key">'+(i+1)+'</span>'+optionHTML(o,dir)+'</button>';
+        }).join("") + '</div>';
+    Array.prototype.forEach.call(body.querySelectorAll(".opt"),function(btn){
+      btn.addEventListener("click",function(){ answerChoice(btn); });
+    });
+  }
+  else if(state.mode==="type"){
+    var others = ["zh","sym"].filter(function(d){return d!==dir;});
+    state.target = pick(others);
+    var targetLabel = {zh:"中文名稱",sym:"元素符號"}[state.target];
+    var promptLabel = {zh:"中文",sym:"符號"}[dir];
+    $("qKind").textContent = "看"+promptLabel+"，寫出"+targetLabel;
+    $("kbdHint").textContent = "輸入後按 Enter 送出，再按 Enter 下一題";
+    body.innerHTML = promptHTML(e,dir)
+      + '<p class="prompt-sub">請寫出它的'+targetLabel+'</p>'
+      + '<form class="type-row" id="typeForm">'
+      +   '<input id="typeInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" '
+      +     'class="'+(state.target==="sym"?"mono":"")+'" placeholder="'+targetLabel+'" aria-label="輸入'+targetLabel+'">'
+      +   '<button type="submit" class="btn primary" style="padding:12px 26px;font-size:1.05rem">送出</button>'
+      + '</form>';
+    $("typeForm").addEventListener("submit",function(ev){
+      ev.preventDefault();
+      if(!state.answered) answerType();
+    });
+    var inp=$("typeInput"); if(inp) inp.focus();
+  }
+  else{ /* flash */
+    $("qKind").textContent = "閃卡：先想一想，再點卡片看答案";
+    $("kbdHint").textContent = "點卡片翻面，再選「我會了」或「還不熟」";
+    var front = dir==="zh" ? '<div class="big">'+e.zh+'</div>'
+              : '<div class="big mono">'+e.sym+'</div>';
+    body.innerHTML =
+      '<button type="button" class="flash" id="flashCard" aria-label="翻開閃卡">'+front
+      + '<span class="tap">點一下翻面</span></button>'
+      + '<div class="flash-btns" id="flashBtns">'
+      +   '<button type="button" class="know" id="knowBtn">我會了</button>'
+      +   '<button type="button" class="dunno" id="dunnoBtn">還不熟</button>'
+      + '</div>';
+    $("flashCard").addEventListener("click",flipFlash);
+    $("knowBtn").addEventListener("click",function(){ answerFlash(true); });
+    $("dunnoBtn").addEventListener("click",function(){ answerFlash(false); });
+  }
+}
+
+function flipFlash(){
+  if(state.flipped || state.answered) return;
+  state.flipped=true;
+  var e=state.current;
+  $("flashCard").innerHTML =
+    '<div class="big mono">'+e.sym+'</div>'
+    + '<div class="rest">'+e.zh+'</div>'
+    + '<span class="tap">原子序 '+e.z+' · '+(e.group==="錒系"?"錒系":e.group+" 族")+'</span>';
+  $("flashBtns").className="flash-btns on";
+}
+
+function record(ok){
+  state.total++;
+  if(ok){
+    state.correct++; state.streak++;
+    state.mastered[state.current.z]=true;
+    delete state.wrong[state.current.z];
+  }else{
+    state.streak=0;
+    delete state.mastered[state.current.z];
+    state.wrong[state.current.z]=state.current;
+    state.missed[state.current.z]=state.current;
+  }
+  state.answered=true;
+  $("nextBtn").disabled=false;
+  renderWrong(); updateStats();
+}
+function showFeedback(ok, extraNote){
+  var fb=$("feedback");
+  fb.className="feedback on "+(ok?"good":"bad");
+  fb.innerHTML = '<div class="verdict">'+(ok?"答對了！":"再記一下這個：")+'</div>'
+    + '<div class="full">'+fullLine(state.current)+'</div>'
+    + (extraNote?'<div class="note">'+extraNote+'</div>':"");
+}
+
+function answerChoice(btn){
+  if(state.answered) return;
+  var z=Number(btn.getAttribute("data-z"));
+  var ok = z===state.current.z;
+  Array.prototype.forEach.call($("qBody").querySelectorAll(".opt"),function(b){
+    b.disabled=true;
+    if(Number(b.getAttribute("data-z"))===state.current.z) b.classList.add("correct");
+    else if(b===btn && !ok) b.classList.add("wrong");
+  });
+  record(ok);
+  showFeedback(ok, ok?"":"正確答案已用綠色標出。");
+  $("nextBtn").focus();
+}
+
+function answerType(){
+  var e=state.current, raw=$("typeInput").value.trim();
+  if(!raw) return;
+  var ok=false, note="";
+  if(state.target==="zh"){
+    ok = raw===e.zh;
+  }else if(state.target==="sym"){
+    ok = raw.toLowerCase()===e.sym.toLowerCase();
+    if(ok && raw!==e.sym) note="符號大小寫要注意：第一個字母大寫、第二個小寫，寫成 "+e.sym+"。";
+  }
+  $("typeInput").disabled=true;
+  record(ok);
+  showFeedback(ok, note || (ok?"":"你寫的是「"+esc(raw)+"」。"));
+  $("nextBtn").focus();
+}
+
+function answerFlash(know){
+  if(state.answered) return;
+  record(know);
+  showFeedback(know, know?"":"已放進錯題本，之後可以複習。");
+  $("nextBtn").focus();
+}
+
+document.addEventListener("keydown",function(ev){
+  /* 在班級／座號／姓名等輸入欄打字時，不要觸發選答案或下一題的快捷鍵 */
+  var tag = ev.target && ev.target.tagName;
+  if(tag==="INPUT" || tag==="TEXTAREA" || tag==="SELECT") return;
+  if(!state.started) return;
+  if(!$("resultPanel").classList.contains("hidden")) return;
+  if(ev.key==="Enter" && state.answered && document.activeElement!==$("typeInput")){
+    ev.preventDefault(); newQuestion(); return;
+  }
+  if(state.mode==="choice" && !state.answered && ["1","2","3","4"].indexOf(ev.key)>=0){
+    var btns=$("qBody").querySelectorAll(".opt");
+    var btn=btns[Number(ev.key)-1];
+    if(btn) answerChoice(btn);
+  }
+});
+
+/* ---------- stats & wrong book ---------- */
+function updateStats(){
+  $("stTotal").textContent=state.total;
+  $("stCorrect").textContent=state.correct;
+  $("stRate").textContent=state.total?Math.round(state.correct/state.total*100)+"%":"—";
+  $("stStreak").textContent=state.streak;
+  var p=pool(), m=Object.keys(state.mastered).filter(function(z){
+    return p.some(function(e){return e.z===Number(z);});
+  }).length;
+  $("stMastered").textContent=m+" / "+p.length;
+  $("progressBar").style.width=(p.length?m/p.length*100:0)+"%";
+  var wn=Object.keys(state.wrong).length;
+  $("reviewBtn").disabled=!wn;
+  $("reviewBtn").textContent="複習錯題（"+wn+"）";
+}
+function renderWrong(){
+  var list=Object.keys(state.wrong).map(function(z){return state.wrong[z];})
+    .sort(function(a,b){return a.z-b.z;});
+  $("wrongEmpty").style.display=list.length?"none":"block";
+  $("wrongList").innerHTML=list.map(function(e){
+    return '<button type="button" class="wrong-chip" data-z="'+e.z+'"><span class="sym">'+e.sym+'</span> '+e.zh+'</button>';
+  }).join("");
+  Array.prototype.forEach.call($("wrongList").children,function(chip){
+    chip.addEventListener("click",function(){
+      var z=Number(chip.getAttribute("data-z"));
+      state.review=false;
+      if(!state.started) setStarted(true,false);
+      newQuestion(state.wrong[z]);
+      document.querySelector(".quiz").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+/* ---------- overview ---------- */
+function renderOverview(){
+  var r=RANGES.filter(function(x){return x.id===state.range;})[0];
+  var list=ELEMENTS.filter(r.test);
+  var q=($("searchInput").value||"").trim().toLowerCase();
+  if(q){
+    list=list.filter(function(e){
+      return e.zh.indexOf(q)>=0 || e.sym.toLowerCase().indexOf(q)===0 || String(e.z)===q;
+    });
+  }
+  $("ovSub").textContent="目前顯示「"+r.label+"」共 "+list.length+" 個元素，依原子序排列。";
+  $("tileGrid").innerHTML=list.map(function(e){
+    function field(kind,cls,text){
+      var masked = state.mask===kind;
+      return '<span class="'+cls+(masked?" masked":"")+'" data-field="'+kind+'">'+(masked?"•••":text)+'</span>';
+    }
+    return '<button type="button" class="tile cat-'+e.cat+'" data-z="'+e.z+'" aria-label="元素 '+e.zh+' '+e.sym+'">'
+      + '<span class="top"><span>'+e.z+'</span><span>'+e.group+'</span></span>'
+      + field("sym","sym",e.sym)
+      + field("zh","zh",e.zh)
+      + '</button>';
+  }).join("") || '<p class="empty-note">找不到符合的元素，換個關鍵字試試。</p>';
+  Array.prototype.forEach.call($("tileGrid").querySelectorAll(".tile"),function(tile){
+    tile.addEventListener("click",function(){
+      var z=Number(tile.getAttribute("data-z"));
+      var e=ELEMENTS.filter(function(x){return x.z===z;})[0];
+      var span=tile.querySelector('[data-field="'+state.mask+'"]');
+      if(span && span.classList.contains("masked")){
+        span.classList.remove("masked");
+        span.textContent = state.mask==="zh"?e.zh:e.sym;
+      }
+    });
+  });
+}
+
+/* ---------- full periodic table (pre-quiz reference) ---------- */
+function ptileHTML(e){
+  return '<button type="button" class="ptile cat-'+e.cat+'" data-z="'+e.z+'" aria-pressed="false" '
+    + 'aria-label="原子序 '+e.z+' '+e.zh+' '+e.sym+'，查看注音與性質">'
+    + '<span class="z">'+e.z+'</span><span class="sym">'+e.sym+'</span><span class="zh">'+e.zh+'</span></button>';
+}
+function renderFullTable(){
+  var byPos={};
+  FULL.forEach(function(e){
+    if(e.g>0) byPos[periodOf(e.z)+"-"+e.g]=e;
+  });
+  var html="";
+  for(var p=1;p<=7;p++){
+    for(var g=1;g<=18;g++){
+      if(p===6 && g===3){ html+='<div class="ptile placeholder">57–71<br>鑭系</div>'; continue; }
+      if(p===7 && g===3){ html+='<div class="ptile placeholder">89–103<br>錒系</div>'; continue; }
+      var e=byPos[p+"-"+g];
+      html+= e ? ptileHTML(e) : '<div class="pt-empty"></div>';
+    }
+  }
+  html+='<div class="pt-spacer"></div>';
+  [["lanthanide","鑭系"],["actinide","錒系"]].forEach(function(row){
+    html+='<div class="pt-flabel" style="grid-column:1/3">'+row[1]+'</div>';
+    FULL.filter(function(e){return e.cat===row[0];}).forEach(function(e){ html+=ptileHTML(e); });
+    html+='<div class="pt-empty"></div>';
+  });
+  $("ptGrid").innerHTML=html;
+  Array.prototype.forEach.call($("ptGrid").querySelectorAll(".ptile[data-z]"),function(tile){
+    tile.addEventListener("click",function(){
+      selectElement(Number(tile.getAttribute("data-z")));
+    });
+  });
+}
+function selectElement(z){
+  var e=FULL.filter(function(x){return x.z===z;})[0];
+  if(!e) return;
+  Array.prototype.forEach.call($("ptGrid").querySelectorAll(".ptile[data-z]"),function(tile){
+    var on=Number(tile.getAttribute("data-z"))===z;
+    tile.classList.toggle("selected",on);
+    tile.setAttribute("aria-pressed",on?"true":"false");
+  });
+  var inQuiz=ELEMENTS.some(function(x){return x.z===z;});
+  $("ptDetail").innerHTML=
+    '<div class="big-tile cat-'+e.cat+'"><span class="z">'+e.z+'</span>'
+    + '<span class="sym">'+e.sym+'</span><span class="zh">'+e.zh+'</span></div>'
+    + '<div><h3>'+e.zh+'<span class="zy">'+e.zy+'</span>'
+    + (inQuiz?'<span class="in-range">在測驗範圍內</span>':"")+'</h3>'
+    + '<p class="meta">原子序 '+e.z+' · 元素符號 '+e.sym+' · 第 '+periodOf(e.z)+' 週期 · '
+    + groupLabel(e)+' · '+CAT_LABEL[e.cat]+'</p>'
+    + '<dl>'
+    + '<div><dt>中文注音</dt><dd>'+e.zh+'（'+e.zy+'）</dd></div>'
+    + '<div><dt>常溫狀態與顏色</dt><dd>'+e.look+'</dd></div>'
+    + '<div><dt>重要性質／特色</dt><dd>'+e.note+'</dd></div>'
+    + '</dl></div>';
+}
+
+/* ---------- start / end quiz ---------- */
+function elapsedSeconds(){
+  var s=state.elapsedBase;
+  if(state.segmentStart) s+=(Date.now()-state.segmentStart)/1000;
+  return Math.max(0,Math.round(s));
+}
+function pauseTimer(){
+  state.elapsedBase=elapsedSeconds();
+  state.segmentStart=null;
+}
+function setStarted(on, scroll){
+  state.started=on;
+  $("startGate").classList.toggle("hidden",on);
+  $("quizInner").classList.toggle("hidden",!on);
+  $("resultPanel").classList.add("hidden");
+  $("fullTableSection").classList.toggle("hidden",on);
+  $("overviewSection").classList.toggle("hidden",on);
+  if(on){
+    if(!state.segmentStart) state.segmentStart=Date.now();
+    newQuestion();
+    if(scroll!==false) document.querySelector(".quiz").scrollIntoView({behavior:"smooth",block:"start"});
+  }else{
+    pauseTimer();
+    state.review=false;
+    if(scroll!==false) $("fullTableSection").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  updateStats();
+}
+
+/* ---------- round result & Supabase score report ---------- */
+var SUPABASE_URL = "https://gkrnoipvffjvofhictvk.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_bk-RGjuJdtcUflYZ5dTXAg_LvPByDAl";
+var MODE_LABEL = {choice:"四選一", type:"輸入作答", flash:"閃卡複習"};
+var DIR_MODE_LABEL = {mix:"混合出題", zh:"看中文", sym:"看符號"};
+
+/* ---------- 成績驗證碼（防學生偷改預填分數） ----------
+   送到 Supabase 的 mode 與 verification_code 分開存放，
+   例如「全部範圍／四選一／混合出題·MQKY」。驗證碼由送出的其他欄位算出，
+   學生若自行改分數、答對數、錯題、用時或模式名稱任何一處，碼就對不上。
+
+   完整算法（批次驗證時照此重算）：
+   1. 組字串 s，欄位之間用 "|" 分隔，內容必須與表單收到的值一字不差：
+        s = 鹽值 + "|" + 分數 + "|" + 答對數/總題數 + "|" + 錯題元素字串
+            + "|" + 用時 + "|" + 模式名稱
+      鹽值固定為 "PT61-SCORE-2026"；
+      分數是整數字串（如 "100"），答對數如 "20/20"，
+      錯題如 "Fe 鐵、Cu 銅"（全對時為 "無"），用時如 "60秒"，
+      模式名稱是驗證碼前面那段（如 "全部範圍／四選一／混合出題"）。
+   2. 對 s 做 32 位元 FNV-1a 雜湊：h 起始值 0x811c9dc5；
+      依序對每個字元取其 Unicode 碼位（本頁字元都在 BMP 內，
+      JS charCodeAt 與 Python ord() 結果相同）：
+        h = h XOR 碼位
+        h = (h * 0x01000193) mod 2^32
+   3. 驗證碼 = (h mod 36^4) 轉成 36 進位大寫（0-9、A-Z），
+      不足 4 碼在左邊補 "0"，共 4 碼。
+   範例：s = "PT61-SCORE-2026|100|20/20|無|60秒|全部範圍／四選一／混合出題"
+         → h = 0x9106d812 → 驗證碼 "MQKY"。
+   驗證方式：用同一列的分數、答對數、錯題、用時與 mode 照上面重算，
+   與 verification_code 相同才是未被改過的成績。 */
+var VERIFY_SALT = "PT61-SCORE-2026";
+function scoreVerifyCode(score, correctText, wrongText, timeText, modeText){
+  var s = VERIFY_SALT+"|"+score+"|"+correctText+"|"+wrongText+"|"+timeText+"|"+modeText;
+  var h = 0x811c9dc5;
+  for(var i=0;i<s.length;i++){
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  var code = ((h>>>0) % 1679616).toString(36).toUpperCase(); /* 1679616 = 36^4 */
+  while(code.length<4) code = "0"+code;
+  return code;
+}
+function studentIdentity(){
+  return {
+    className: $("studentClass").value.trim(),
+    seat: $("studentSeat").value.trim(),
+    name: $("studentName").value.trim()
+  };
+}
+/* 成績頁的班級／座號／姓名跟著最上方欄位即時更新，
+   所以作答完才補填或改錯字，送出的也會是最新填的資料 */
+function refreshResultIdentity(){
+  var id = studentIdentity();
+  $("resClass").textContent = id.className || "未填";
+  $("resSeat").textContent = id.seat || "未填";
+  $("resName").textContent = id.name || "未填";
+  var d = state.resultData;
+  if(!d || d.submitted || d.submitting) return;
+  var complete = !!(id.className && id.seat && id.name);
+  $("submitScoreBtn").disabled = !complete;
+  $("submitScoreBtn").textContent = "送出成績給老師";
+  $("submitNote").textContent = complete
+    ? "確認班級、座號、姓名和成績都正確後，按「送出成績給老師」就會直接傳到老師後台。"
+    : "班級、座號或姓名還沒填完整：先回頁面最上方補填，才能送出成績。";
+}
+function newSubmissionId(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){
+    var r = Math.random()*16|0, v = c==="x" ? r : (r&0x3|0x8);
+    return v.toString(16);
+  });
+}
+async function submitScoreToSupabase(){
+  var id = studentIdentity();
+  var d = state.resultData;
+  if(!d || d.submitted || d.submitting) return;
+  if(!id.className || !id.seat || !id.name){
+    $("submitNote").textContent = "班級、座號和姓名都要填，才能送出成績。";
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+  d.submitting = true;
+  $("submitScoreBtn").disabled = true;
+  $("submitScoreBtn").textContent = "送出中…";
+  $("submitNote").textContent = "正在把成績傳給老師，請稍等，不要重複按。";
+  try{
+    var response = await fetch(SUPABASE_URL+"/rest/v1/quiz_results",{
+      method:"POST",
+      headers:{
+        "apikey":SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type":"application/json",
+        "Prefer":"return=minimal"
+      },
+      body:JSON.stringify({
+        activity:"periodic-table",
+        class_name:id.className,
+        seat_no:id.seat,
+        student_name:id.name,
+        score:d.score,
+        correct_count:d.correctCount,
+        total_count:d.totalCount,
+        wrong_items:d.wrongText,
+        duration_seconds:d.durationSeconds,
+        mode:d.modeText,
+        verification_code:d.verificationCode,
+        client_submission_id:d.clientSubmissionId
+      })
+    });
+    if(response.ok || response.status===409){
+      d.submitted = true;
+      $("submitScoreBtn").textContent = "已送出 ✓";
+      $("submitNote").textContent = "成績已經送到老師後台了。";
+      return;
+    }
+    throw new Error("HTTP "+response.status);
+  }catch(error){
+    $("submitScoreBtn").disabled = false;
+    $("submitScoreBtn").textContent = "再試一次送出";
+    $("submitNote").textContent = "送出失敗，可能是網路不穩。請確認網路後再按一次；這一輪成績還在，不用重作。";
+  }finally{
+    d.submitting = false;
+  }
+}
+$("submitScoreBtn").addEventListener("click", submitScoreToSupabase);
+["studentClass","studentSeat","studentName"].forEach(function(id){
+  $(id).addEventListener("input", refreshResultIdentity);
+});
+function showResult(){
+  pauseTimer();
+  var score = state.total ? Math.round(state.correct/state.total*100) : 0;
+  var missed = Object.keys(state.missed).map(function(z){return state.missed[z];})
+    .sort(function(a,b){return a.z-b.z;});
+  var wrongText = missed.length
+    ? missed.map(function(e){return e.sym+" "+e.zh;}).join("、")
+    : "無";
+  var seconds = elapsedSeconds();
+  var rangeLabel = RANGES.filter(function(x){return x.id===state.range;})[0].label;
+  var modeText = rangeLabel+"／"+MODE_LABEL[state.mode]+"／"+DIR_MODE_LABEL[state.dir]
+    + (state.review?"／複習錯題":"");
+
+  var correctText = state.correct+"/"+state.total;
+  var timeText = seconds+"秒";
+  var modeField = modeText+"·"+scoreVerifyCode(score, correctText, wrongText, timeText, modeText);
+
+  $("resScore").textContent=score;
+  $("resCorrect").textContent=state.correct+" / "+state.total+" 題";
+  $("resWrong").textContent=wrongText;
+  $("resTime").textContent=timeText;
+  $("resMode").textContent=modeText;
+  state.resultData = {
+    score:score, correctText:correctText, wrongText:wrongText,
+    timeText:timeText, modeField:modeField,
+    correctCount:state.correct, totalCount:state.total,
+    durationSeconds:seconds, modeText:modeText,
+    verificationCode:scoreVerifyCode(score, correctText, wrongText, timeText, modeText),
+    clientSubmissionId:newSubmissionId(), submitting:false, submitted:false
+  };
+  refreshResultIdentity();
+
+  $("quizInner").classList.add("hidden");
+  $("resultPanel").classList.remove("hidden");
+  document.querySelector(".quiz").scrollIntoView({behavior:"smooth",block:"start"});
+  $("submitScoreBtn").focus();
+}
+
+/* ---------- init ---------- */
+renderRangeSeg();
+renderWrong();
+renderOverview();
+renderFullTable();
+selectElement(26);
+updateStats();
+</script>
+</body>
+</html>
