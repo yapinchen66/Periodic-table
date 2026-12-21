@@ -345,7 +345,7 @@
     </div>
   </section>
 
-  <header class="hero">
+  <header class="hero" id="heroSection">
     <div>
       <h1>週期表元素符號練習</h1>
       <p>練習範圍：<b>1A–8A 主族元素</b>、<b>原子序 1–30</b>，再加上<b>金、銀、鎘、汞、鉑、鎢、鈾</b>。中文名和元素符號互相考，答錯的會進錯題本，可以再複習一次。測驗開始前，先看下方完整的 <b>118 個元素週期表</b>，點任一元素可以看中文注音和重要性質；按下開始測驗後，週期表就會隱藏。</p>
@@ -440,7 +440,7 @@
       </div>
     </section>
 
-    <aside class="aside">
+    <aside class="aside" id="referenceAside">
       <section class="panel">
         <h2>容易搞混的元素符號</h2>
         <ul class="tricky">
@@ -1127,6 +1127,8 @@ function setStarted(on, scroll){
   $("resultPanel").classList.add("hidden");
   $("fullTableSection").classList.toggle("hidden",on);
   $("overviewSection").classList.toggle("hidden",on);
+  $("heroSection").classList.toggle("hidden",on);
+  $("referenceAside").classList.toggle("hidden",on);
   if(on){
     if(!state.segmentStart) state.segmentStart=Date.now();
     newQuestion();
